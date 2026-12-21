@@ -32,6 +32,10 @@ fun modifyTab(tab: ResourceKey<CreativeModeTab>, entriesModifier: FabricItemGrou
 
 // Display Items
 
+fun CreativeModeTab.Output.acceptAll(vararg items: ItemStack) {
+    items.forEach(this::accept)
+}
+
 fun CreativeModeTab.Output.acceptAll(list: Collection<ItemLike>) {
     acceptAll(list.mapToStack())
 }
