@@ -1,3 +1,4 @@
 classTweaker v2 named
 
 transitive-inject-interface net/minecraft/world/phys/shapes/EntityCollisionContext org/teamvoided/voidlib/api/block/EntityCollisionContextExtension
+transitive-inject-interface net/minecraft/world/food/FoodProperties$Builder org/teamvoided/voidlib/api/item/FoodPropertiesBuilderExtension

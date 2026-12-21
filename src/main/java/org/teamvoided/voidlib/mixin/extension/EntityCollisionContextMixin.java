@@ -1,4 +1,4 @@
-package org.teamvoided.voidlib.mixin;
+package org.teamvoided.voidlib.mixin.extension;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.teamvoided.voidlib.api.block.EntityCollisionContextExtension;
 
+@SuppressWarnings("AddedMixinMembersNamePattern")
 @Mixin(EntityCollisionContext.class)
 public abstract class EntityCollisionContextMixin implements EntityCollisionContextExtension {
 
@@ -26,7 +27,6 @@ public abstract class EntityCollisionContextMixin implements EntityCollisionCont
     private boolean dusks_and_dungeons$recursionPrevention = false;
 
     @Override
-    @SuppressWarnings("AddedMixinMembersNamePattern")
     public boolean isHoldingItem(@NotNull TagKey<@NotNull Item> tag) {
         if (heldItem == null) {
             isHoldingItem(Items.AIR);
@@ -35,13 +35,11 @@ public abstract class EntityCollisionContextMixin implements EntityCollisionCont
     }
 
     @Override
-    @SuppressWarnings("AddedMixinMembersNamePattern")
     public void setRecursive(boolean state) {
         dusks_and_dungeons$recursionPrevention = state;
     }
 
     @Override
-    @SuppressWarnings("AddedMixinMembersNamePattern")
     public boolean isRecursive() {
         return dusks_and_dungeons$recursionPrevention;
     }

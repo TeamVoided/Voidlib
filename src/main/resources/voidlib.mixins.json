@@ -6,7 +6,8 @@
   "mixins": [
     "AbstractContainerMenuMixin",
     "BlockBehaviourMixin",
-    "EntityCollisionContextMixin",
+    "extension.FoodPropertiesBuilderMixin",
+    "extension.EntityCollisionContextMixin",
     "accessors.LootContextParamSetsAccessor",
     "connection.FenceBlockMixin",
     "connection.FenceGateBlockMixin",

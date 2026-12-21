@@ -1,1 +1,2 @@
 - added `CreativeModeTab.Output.acceptAll(vararg items: ItemStack)`
+- added `FoodPropertiesBuilderExtension`
