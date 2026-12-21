@@ -1,14 +1,14 @@
 # see https://fabricmc.net/develop/ for new versions
 [versions]
     java = "21"
-    kotlin = "2.4.21"
-    fabric_loom = "1.19-SNAPSHOT"
+    kotlin = "2.5.0"
+    fabric_loom = "1.20-SNAPSHOT"
     iridium = "4.0.0"
     # Dependencies
     minecraft = "1.21.1"
     fabric_loader = "0.20.1"
-    fabric_api = "0.116.18+1.21.1"
-    fabric_kotlin = "1.14.2+kotlin.2.4.21"
+    fabric_api = "0.116.19+1.21.1"
+    fabric_kotlin = "1.14.4+kotlin.2.5.0"
     fzzy_config = "0.7.7+1.21"
     # Compatibility
     # Runtime

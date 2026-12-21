@@ -45,7 +45,7 @@ val uuid = iridium.fetchUUID(username) // Dev & vDev will always be null
 
 loom {
     splitEnvironmentSourceSets()
-    accessWidenerPath.set(File("src/main/resources/${iridium.modId}.classtweaker"))
+    accessWidenerPath.set(projectDir.resolve("src/main/resources/${iridium.modId}.classtweaker"))
 
     mods {
         register(iridium.modId) {
@@ -56,26 +56,26 @@ loom {
 
     runs {
         named("client") {
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
             programArguments.addAll("--username", username)
             uuid?.let { programArguments.addAll("--uuid", it) }
         }
 
         create("randomClient") {
             client()
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
         }
 
         create("TestWorld") {
             client()
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
             programArguments.addAll("--quickPlaySingleplayer", "test", "--username", username)
             uuid?.let { programArguments.addAll("--uuid", it) }
         }
 
         create("testmod") {
             client()
-            runDirectory = File("run")
+            runDirectory = projectDir.resolve("run")
             sourceSet.set(sourceSets["testmod"].name)
             programArguments.addAll("--quickPlaySingleplayer", "test", "--username", username)
             uuid?.let { programArguments.addAll("--uuid", it) }
@@ -139,7 +139,7 @@ dependencies {
 
 val testmodJar = tasks.register("testmodJar", Jar::class) {
     from(sourceSets["testmod"].output)
-    destinationDirectory = File(project.layout.buildDirectory.get().asFile, "testmod")
+    destinationDirectory = project.layout.buildDirectory.get().asFile.resolve("testmod")
     archiveClassifier = "testmod"
 }
 
@@ -172,9 +172,9 @@ tasks {
     }
 
     sourceSets {
-        getByName("testmod"){
+        getByName("testmod") {
             compileClasspath += sourceSets.getByName("client").compileClasspath
-           runtimeClasspath += sourceSets.getByName("client").runtimeClasspath
+            runtimeClasspath += sourceSets.getByName("client").runtimeClasspath
         }
     }
 
